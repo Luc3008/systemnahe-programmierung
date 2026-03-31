@@ -1,0 +1,5 @@
+mach create "reflex-arena"
+machine LoadPlatformDescription @renode/reflex_arena.repl
+sysbus LoadELF @build/reflex_arena.elf
+showAnalyzer sysbus.uart0
+start

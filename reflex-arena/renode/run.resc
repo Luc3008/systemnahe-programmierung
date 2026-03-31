@@ -1,0 +1,16 @@
+# Create machine
+mach create
+
+# Load nRF52840 platform
+machine LoadPlatformDescription @platforms/cpus/nrf52840.repl
+
+# Create UART terminal BEFORE loading code
+emulation CreateServerSocketTerminal 3456 "term" false
+
+# Connect UART0 to terminal
+connector Connect sysbus.uart0 term
+
+# Load binary
+sysbus LoadBinary @build/uart_test.bin 0x0
+
+# DONT
